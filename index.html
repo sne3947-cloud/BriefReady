@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Project Clarity Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<video class="background-video" autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/background.mp4') }}" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<header class="navbar">
+    <a class="brand" href="/">
+        <span class="brand-icon">B</span>
+        <span>BriefReady</span>
+    </a>
+    <span class="nav-label">PROJECT CLARITY WORKSPACE · 3.0</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            FROM VAGUE TO CLEAR
+        </div>
+
+        <h1>Every great project<br>starts with a <span>clear brief.</span></h1>
+
+        <p class="hero-description">
+            Analyse client requirements, resolve uncertainties,
+            identify conflicting decisions and prepare your project
+            for successful development.
+        </p>
+
+        <div class="feature-tags">
+            <span>Intelligent analysis</span>
+            <span>Interactive clarification</span>
+            <span>Readiness assessment</span>
+        </div>
+    </section>
+
+    <section class="input-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Client project request</h2>
+                <p>Paste the original message from your client below.</p>
+            </div>
+            <span class="step-label">STEP 01</span>
+        </div>
+
+        <textarea id="projectRequest" maxlength="10000"
+            placeholder="Describe your client's project requirements..."></textarea>
+
+        <div class="input-footer">
+            <span id="charCount">0 / 10,000 characters</span>
+
+            <button id="analyzeBtn" class="primary-button"
+                onclick="analyseRequest()">
+                Analyse request <span>→</span>
+            </button>
+        </div>
+
+        <p id="errorMessage" class="error-message" role="alert"></p>
+
+    </section>
+
+    <section id="results" class="results hidden">
+
+        <div class="results-heading">
+            <div>
+                <span class="step-label">STEP 02</span>
+                <h2>Your project intelligence</h2>
+                <p>Understand the requirements before development begins.</p>
+            </div>
+
+            <button class="secondary-button" onclick="copyBrief()">
+                Copy final brief
+            </button>
+        </div>
+
+        <!-- PROJECT READINESS -->
+
+        <section class="result-card readiness-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Project readiness assessment</h2>
+                    <p>Track the resolution of outstanding project decisions.</p>
+                </div>
+                <span class="step-label">LIVE ASSESSMENT</span>
+            </div>
+
+            <div class="readiness-layout">
+
+                <div class="readiness-ring" id="readinessRing">
+                    <div class="ring-inner">
+                        <strong id="readinessScore">0%</strong>
+                        <span>RESOLVED</span>
+                    </div>
+                </div>
+
+                <div class="readiness-details">
+
+                    <h3 id="readinessStatus">Requirements incomplete</h3>
+
+                    <div class="metric-grid">
+
+                        <div class="metric">
+                            <strong id="totalDecisions">0</strong>
+                            <span>Total decisions</span>
+                        </div>
+
+                        <div class="metric">
+                            <strong id="resolvedDecisions">0</strong>
+                            <span>Resolved</span>
+                        </div>
+
+                        <div class="metric">
+                            <strong id="pendingDecisions">0</strong>
+                            <span>Pending</span>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="readinessProgress"></div>
+                    </div>
+
+                    <p class="card-description">
+                        This score measures resolution of tracked clarification
+                        questions, not overall project feasibility.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="readinessList"></div>
+
+        </section>
+
+        <!-- REQUIREMENT ANALYSIS -->
+
+        <div class="summary-grid">
+
+            <article class="result-card confirmed-card">
+                <div class="card-title">
+                    <span class="status-dot green"></span>
+                    <h3>Confirmed information</h3>
+                </div>
+                <p class="card-description">Statements explicitly provided by the client.</p>
+                <ul id="confirmedList"></ul>
+            </article>
+
+            <article class="result-card unclear-card">
+                <div class="card-title">
+                    <span class="status-dot amber"></span>
+                    <h3>Needs clarification</h3>
+                </div>
+                <p class="card-description">Wording requiring further explanation.</p>
+                <ul id="unclearList"></ul>
+            </article>
+
+            <article class="result-card missing-card">
+                <div class="card-title">
+                    <span class="status-dot red"></span>
+                    <h3>Missing decisions</h3>
+                </div>
+                <p class="card-description">Decisions requiring client confirmation.</p>
+                <div id="missingList"></div>
+            </article>
+
+        </div>
+
+        <!-- INTELLIGENT FEATURE DETECTION -->
+
+        <section class="result-card intelligence-card">
+
+            <h3>Detected project requirements</h3>
+
+            <p class="card-description">
+                Automatically identified features and platform references.
+                Review these suggestions for accuracy.
+            </p>
+
+            <div class="feature-grid">
+
+                <div>
+                    <h4>Platforms</h4>
+                    <div id="platformList" class="feature-list"></div>
+                </div>
+
+                <div>
+                    <h4>Requested features</h4>
+                    <div id="requestedFeatures" class="feature-list"></div>
+                </div>
+
+                <div>
+                    <h4>Excluded features</h4>
+                    <div id="excludedFeatures" class="feature-list"></div>
+                </div>
+
+                <div>
+                    <h4>Uncertain features</h4>
+                    <div id="uncertainFeatures" class="feature-list"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTRADICTIONS -->
+
+        <section class="result-card intelligence-card">
+
+            <h3>Potential requirement conflicts</h3>
+
+            <p class="card-description">
+                Review potentially incompatible or contradictory requirements.
+            </p>
+
+            <div id="contradictionList"></div>
+
+        </section>
+
+        <!-- ORIGINAL REQUEST -->
+
+        <section class="result-card original-card">
+            <h3>Original client request</h3>
+            <blockquote id="originalText"></blockquote>
+        </section>
+
+        <!-- DELIVERABLES -->
+
+        <section class="result-card intelligence-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Deliverables checklist</h3>
+                    <p>Review, edit, add or remove proposed deliverables.</p>
+                </div>
+            </div>
+
+            <div id="deliverablesList"></div>
+
+            <div class="add-deliverable-row">
+                <input id="newDeliverable" class="workspace-input"
+                    placeholder="Enter a new deliverable" maxlength="300">
+                <button class="secondary-button" onclick="addDeliverable()">
+                    + Add
+                </button>
+            </div>
+
+        </section>
+
+        <!-- INTERACTIVE CLARIFICATION -->
+
+        <section class="result-card intelligence-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Client clarification workspace</h2>
+                    <p>
+                        Enter client answers and confirm each decision.
+                        Your readiness score will update automatically.
+                    </p>
+                </div>
+                <span class="step-label">STEP 03</span>
+            </div>
+
+            <div id="questionsList"></div>
+
+        </section>
+
+        <!-- FINAL BRIEF -->
+
+        <section class="result-card editor-card">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Editable final brief</h3>
+                    <p>Review the completed requirements before sharing.</p>
+                </div>
+                <span class="step-label">STEP 04</span>
+            </div>
+
+            <p id="editorNotice" class="card-description"></p>
+
+            <textarea id="finalBrief" class="final-editor"></textarea>
+
+            <div class="editor-footer">
+
+                <button class="secondary-button" onclick="regenerateBrief()">
+                    Regenerate brief
+                </button>
+
+                <button class="primary-button" onclick="copyBrief()">
+                    Copy brief <span>→</span>
+                </button>
+
+            </div>
+
+            <p id="copyMessage" class="success-message" role="status"></p>
+
+        </section>
+
+    </section>
+
+    <footer>
+        <span>BriefReady 3.0</span>
+        <span>Clear requests. Better projects.</span>
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
